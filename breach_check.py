@@ -30,7 +30,7 @@ def pwned_count(password: str, timeout: float = 5.0) -> int | None:
 
     for line in body.splitlines():
         candidate, _, count = line.partition(":")
-        if candidate == suffix:
+        if candidate == suffix and count.isdigit():
             return int(count)
     return 0
 

@@ -60,7 +60,8 @@ def score_password(password: str) -> dict:
         score += 3
         reasons.append("Uses one character class.")
 
-    # Entropy estimate.
+    # Upper bound for uniformly random characters from the observed classes.
+    # Human-chosen passwords usually have substantially less entropy.
     pool_size = 0
     if has_lower:
         pool_size += 26
@@ -84,6 +85,10 @@ def score_password(password: str) -> dict:
     score = max(0, min(100, score))
 
     # A known-bad password is forced to Weak no matter what else it has.
+    if length >= 4 and len(set(password)) == 1:
+        score = min(score, 30)
+        reasons.append("Repeated characters are easy to guess.")
+
     if password.lower() in COMMON_PASSWORDS:
         score = min(score, 8)
         reasons.append("This password appears in common wordlists; do not use it.")
