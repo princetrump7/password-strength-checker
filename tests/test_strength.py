@@ -17,6 +17,9 @@ class TestStrength(unittest.TestCase):
         result = score_password("correct horse battery staple trail")
         self.assertGreaterEqual(result["score"], 45)
 
+    def test_repeated_characters_are_weak(self):
+        self.assertEqual(score_password("a" * 40)["verdict"], "Weak")
+
     def test_mixed_classes_strong(self):
         result = score_password("Correct Horse Battery Staple 42!")
         self.assertGreaterEqual(result["score"], 75)
